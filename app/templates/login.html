@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center animate-in">
+    <div class="col-md-6 col-lg-5">
+        <div class="glass-card">
+            <div class="text-center mb-4">
+                <div class="display-6 mb-2">
+                    <i class="bi bi-key" style="background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                </div>
+                <h3 class="fw-bold">Welcome Back</h3>
+                <p class="text-secondary">Sign in to continue your workflow</p>
+            </div>
+            
+            <form method="POST">
+                {{ form.hidden_tag() }}
+                <div class="mb-3">
+                    {{ form.email.label(class="form-label") }}
+                    {{ form.email(class="form-control form-control-custom" + (" is-invalid" if form.email.errors else ""), placeholder="you@example.com") }}
+                    {% for error in form.email.errors %}
+                        <div class="invalid-feedback">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                <div class="mb-3">
+                    {{ form.password.label(class="form-label") }}
+                    {{ form.password(class="form-control form-control-custom" + (" is-invalid" if form.password.errors else ""), placeholder="Enter your password") }}
+                    {% for error in form.password.errors %}
+                        <div class="invalid-feedback">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                <div class="mb-3 form-check">
+                    {{ form.remember(class="form-check-input", style="background: var(--glass-bg); border-color: var(--glass-border);") }}
+                    {{ form.remember.label(class="form-check-label text-secondary") }}
+                </div>
+                <div class="d-grid">
+                    {{ form.submit(class="btn-gradient-primary") }}
+                </div>
+            </form>
+            <div class="text-center mt-3">
+                <small class="text-secondary">New here? <a href="{{ url_for('auth.register') }}" style="color: #00D2FF; text-decoration: none; font-weight: 600;">Create account</a></small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

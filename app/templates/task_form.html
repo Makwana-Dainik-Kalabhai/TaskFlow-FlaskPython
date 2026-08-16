@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center animate-in">
+    <div class="col-md-8 col-lg-6">
+        <div class="glass-card">
+            <div class="text-center mb-4">
+                <div class="display-6 mb-2">
+                    <i class="bi bi-{% if task %}pencil-square{% else %}plus-circle{% endif %}" style="background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                </div>
+                <h3 class="fw-bold">{{ title }}</h3>
+                <p class="text-secondary">{% if task %}Update your task details{% else %}Add a new task to your list{% endif %}</p>
+            </div>
+            
+            <form method="POST">
+                {{ form.hidden_tag() }}
+                
+                <div class="mb-3">
+                    {{ form.title.label(class="form-label") }}
+                    {{ form.title(class="form-control form-control-custom" + (" is-invalid" if form.title.errors else ""), placeholder="Enter task title...") }}
+                    {% for error in form.title.errors %}
+                        <div class="invalid-feedback">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                
+                <div class="mb-3">
+                    {{ form.description.label(class="form-label") }}
+                    {{ form.description(class="form-control form-control-custom", rows=4, placeholder="Add a description...") }}
+                </div>
+                
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        {{ form.status.label(class="form-label") }}
+                        {{ form.status(class="form-select form-control-custom") }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form.priority.label(class="form-label") }}
+                        {{ form.priority(class="form-select form-control-custom") }}
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    {{ form.due_date.label(class="form-label") }}
+                    {{ form.due_date(class="form-control form-control-custom" + (" is-invalid" if form.due_date.errors else ""), placeholder="2024-12-31 23:59") }}
+                    {% for error in form.due_date.errors %}
+                        <div class="invalid-feedback">{{ error }}</div>
+                    {% endfor %}
+                    <div class="form-text text-secondary" style="font-size: 0.8rem;">
+                        <i class="bi bi-info-circle"></i> Format: YYYY-MM-DD HH:MM
+                    </div>
+                </div>
+                
+                <div class="d-grid gap-2">
+                    {{ form.submit(class="btn-gradient-primary", value=('Update Task' if task else 'Create Task')) }}
+                    <a href="{{ url_for('main.tasks') }}" class="btn-outline-glass text-center">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
