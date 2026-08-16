@@ -19,7 +19,14 @@ def create_app(config_class=Config):
     login_manager.login_view = 'auth.login'
     login_manager.login_message = 'Please log in to access this page.'
     
-    # Import and register blueprints
+    # Import models here to ensure they're registered
+    from app.models import User, Task
+    
+    # Create tables if they don't exist (for production)
+    with app.app_context():
+        db.create_all()
+    
+    # Register blueprints
     from app.routes import auth, main
     app.register_blueprint(auth)
     app.register_blueprint(main)
